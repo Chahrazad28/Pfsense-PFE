@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GateKeeper | Pfsense Environmen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f172a;color:#e2e8f0;overflow-x:hidden}
+section{padding:80px 10%;min-height:100vh}
+h1,h2{font-weight:700}
+h1{font-size:3rem}
+h2{font-size:2rem;margin-bottom:20px}
+p{line-height:1.7;margin-bottom:15px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(15,23,42,0.8);backdrop-filter:blur(10px);padding:15px 10%;display:flex;justify-content:space-between;z-index:1000}
+nav a{color:#38bdf8;margin:0 10px;text-decoration:none;font-weight:500}
+nav a:hover{color:#facc15}
+
+/* HERO */
+.hero{display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#1e293b,#0f172a)}
+.hero h1{background:linear-gradient(90deg,#38bdf8,#facc15);-webkit-background-clip:text;color:transparent}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#1e293b;padding:20px;border-radius:20px;transition:0.3s;box-shadow:0 10px 25px rgba(0,0,0,0.3)}
+.card:hover{transform:translateY(-10px) scale(1.02)}
+
+/* VLAN COLORS */
+.vlan10{border-left:5px solid #38bdf8}
+.vlan20{border-left:5px solid #22c55e}
+.vlan30{border-left:5px solid #facc15}
+
+/* ANIMATIONS */
+.fade{opacity:0;transform:translateY(40px);transition:1s}
+.fade.show{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;background:#020617;color:#64748b}
+</style>
+</head>
+<body>
+
+<nav>
+<div><strong>TechNova</strong></div>
+<div>
+<a href="#intro">Intro</a>
+<a href="#pfsense">pfSense</a>
+<a href="#arch">Architecture</a>
+<a href="#captive">Captif</a>
+<a href="#voucher">Voucher</a>
+<a href="#radius">RADIUS</a>
+</div>
+</nav>
+
+<section class="hero" id="intro">
+<div>
+<h1>GateKeeper | Pfsense Environmen</h1>
+<p>TechNova Solutions</p>
+</div>
+</section>
+
+<section class="fade">
+<h2>1. Introduction Générale</h2>
+<p><strong>Contexte :</strong> Dans le paysage numérique actuel, la connectivité est essentielle. TechNova Solutions nécessite une infrastructure robuste capable de gérer collaborateurs et invités.</p>
+<p><strong>Problématique :</strong> Fournir un accès Internet simple tout en protégeant les ressources critiques.</p>
+<div class="grid">
+<div class="card"><h3>Segmentation</h3><p>Séparation des flux réseau</p></div>
+<div class="card"><h3>Contrôle</h3><p>Gestion des accès et du débit</p></div>
+<div class="card"><h3>Centralisation</h3><p>Administration unique</p></div>
+</div>
+</section>
+
+<section class="fade" id="pfsense">
+<h2>2. Présentation de pfSense</h2>
+<p>pfSense est une solution open-source basée sur FreeBSD. Elle agit comme pare-feu, routeur, gestionnaire VLAN et portail captif.</p>
+<div class="card">
+<p>✔ Sécurité périmétrique avancée</p>
+<p>✔ Gestion VLAN</p>
+<p>✔ Filtrage en temps réel</p>
+</div>
+</section>
+
+<section class="fade" id="arch">
+<h2>3. Architecture Réseau</h2>
+<img src="WhatsApp Image 2026-03-27 at 7.33.25 PM.jpeg" alt="Architecture Réseau" style="width:100%;max-width:900px;display:block;margin:20px auto;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.5)">
+<div class="grid">
+<div class="card vlan10"><h3>VLAN 10</h3><p>Gestion : AD DS, DNS, RADIUS</p></div>
+<div class="card vlan20"><h3>VLAN 20</h3><p>Collaborateurs : accès complet</p></div>
+<div class="card vlan30"><h3>VLAN 30</h3><p>Invités : accès limité Internet</p></div>
+</div>
+</section>
+
+<section class="fade" id="captive">
+<h2>4. Portail Captif</h2>
+<p>Le portail captif agit comme une barrière d'accès. L'utilisateur doit s'authentifier avant d'accéder à Internet.</p>
+<div class="card">
+<p>✔ Interception du trafic</p>
+<p>✔ Redirection vers page login</p>
+<p>✔ Contrôle complet des accès</p>
+</div>
+</section>
+
+<section class="fade" id="voucher">
+<h2>5. Authentification Voucher</h2>
+<div class="grid">
+<div class="card"><h3>Accès Temporaire</h3><p>Codes limités dans le temps</p></div>
+<div class="card"><h3>Sécurité</h3><p>Pas de partage Wi-Fi principal</p></div>
+<div class="card"><h3>Traçabilité</h3><p>Suivi et révocation facile</p></div>
+</div>
+</section>
+
+<section class="fade" id="radius">
+<h2>6. Authentification RADIUS</h2>
+<p>RADIUS permet de centraliser l'authentification via Active Directory.</p>
+<div class="grid">
+<div class="card"><h3>Gestion Simplifiée</h3><p>Modification unique dans AD</p></div>
+<div class="card"><h3>Sécurité</h3><p>Mots de passe non stockés sur pfSense</p></div>
+<div class="card"><h3>Scalabilité</h3><p>Support de nombreux utilisateurs</p></div>
+</div>
+</section>
+
+<section class="fade">
+<h2>7. Conclusion</h2>
+<p>L'intégration de pfSense, VLANs et authentification double crée une architecture Zero-Trust robuste et sécurisée.</p>
+</section>
+
+<footer>
+<p>Pfsense project | IDOSR201-Girls | 4 Digital Queens</p>
+</footer>
+
+<script>
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+faders.forEach(el=>{
+const top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){el.classList.add('show');}
+});
+});
+</script>
+
+</body>
+</html>
